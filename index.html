@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/stage.css">
+
+    <title>TNT PORTFOLIO - ARCHIVES</title>
+</head>
+<body class="theatre">
+
+    <div id="app-loader">
+        <div class="loader-content">
+            <div class="tnt-logo-loader">TNT</div>
+            <div class="loader-bar"><div class="progress"></div></div>
+            <p class="loader-text">CHARGEMENT DES ARCHIVES...</p>
+        </div>
+    </div>
+
+    <nav id="stage-controls" class="hidden">
+        <div class="nav-brand">TNT ARCHIVES</div>
+        <button id="lang-toggle" onclick="stageDirector.toggleLanguage()">FR / EN</button>
+    </nav>
+
+    <main id="stage">
+
+        <section class="scene" id="scene-start">
+            <div class="welcome-background">
+                <span class="w-1">Welcome</span><span class="w-2">Bienvenue</span>
+                <span class="w-3">Ahlan</span><span class="w-4">Hola</span>
+                <span class="w-5">Willkommen</span><span class="w-6">Benvenuto</span>
+            </div>
+            <div class="vignette"></div>
+
+            <div class="content selector-ui">
+                <p class="archival-label">THÉÂTRE NATIONAL TUNISIEN</p>
+                <div class="button-group">
+                    <button class="tnt-btn-large" onclick="stageDirector.setLanguage('fr')">FRANÇAIS</button>
+                    <button class="tnt-btn-large" onclick="stageDirector.setLanguage('en')">ENGLISH</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="scene" id="scene-gallery">
+            <div class="gallery-grid">
+
+                <div class="creation-card" onclick="stageDirector.openArchive('therunaways')">
+                    <div class="poster-frame">
+                        <img src="media/poster1.jpg" alt="The Runaways">
+                    </div>
+                    <h2 class="creation-title" data-en="The Runaways" data-fr="Les Fugueuses"></h2>
+                </div>
+
+                <div class="creation-card" onclick="stageDirector.openArchive('cloche')">
+                    <div class="poster-frame">
+                        <img src="media/poster2.jpg" alt="Cloche">
+                    </div>
+                    <h2 class="creation-title" data-en="BELL" data-fr="Cloche"></h2>
+                </div>
+
+                <div class="creation-card" onclick="stageDirector.openArchive('cct')">
+                    <div class="poster-frame">
+                        <img src="media/poster3.jpg" alt="Call Center Tragedy">
+                    </div>
+                    <h2 class="creation-title" data-en="Call Center Tragedy" data-fr="Call Center Tragedy"></h2>
+                </div>
+
+                <div class="creation-card" onclick="stageDirector.openArchive('advitam')">
+                    <div class="poster-frame">
+                        <img src="media/poster4.jpg" alt="Ad Vitam">
+                    </div>
+                    <h2 class="creation-title" data-en="Ad Vitam" data-fr="Ad Vitam"></h2>
+                </div>
+
+                <div class="creation-card" onclick="stageDirector.openArchive('bellywhale')">
+                    <div class="poster-frame">
+                        <img src="media/poster5.jpg" alt="In the Belly of the Whale">
+                    </div>
+                    <h2 class="creation-title" data-en="In the Belly of the Whale" data-fr="Dans le Ventre de la Baleine"></h2>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <div id="archive-overlay" class="hidden">
+        <button id="close-archive" class="btn-close" onclick="stageDirector.closeArchive()">×</button>
+        <div id="archive-content"></div>
+    </div>
+
+    <script src="cordova.js"></script>
+    <script src="js/director.js"></script>
+</body>
+</html>
